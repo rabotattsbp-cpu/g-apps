@@ -16,15 +16,27 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='https://localhos
 const waitReady=async(p)=>{await p.locator('#grid .day').first().waitFor();await p.waitForFunction(()=>!document.querySelector('#add').disabled);};
 async function setDate(p){await p.locator('#jump').click();await p.locator('#jumpDate').fill('2026-12-09');await p.locator('#jumpForm .save').click();await p.locator('#dateDialog').waitFor({state:'hidden'});}
 async function noOverflow(p){assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'document overflow');}
+async function filterTextFits(p){
+ const measures=await p.evaluate(()=>{
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  return ['search','filter'].map(id=>{
+   const el=document.getElementById(id),s=getComputedStyle(el),t=id==='search'?el.placeholder:el.selectedOptions[0].textContent;
+   const font=id==='search'?getComputedStyle(el,'::placeholder'):s;
+   ctx.font=[font.fontStyle,font.fontWeight,font.fontSize,font.fontFamily].join(' ');
+   return {id,text:t,needed:ctx.measureText(t).width,available:el.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)};
+  });
+ });
+ for(const m of measures)assert.ok(m.available>=m.needed+6,JSON.stringify(m));
+}
 async function capture(p,name){await p.screenshot({path:'qa-evidence/'+name+'.png',fullPage:true});}
 async function exercise(engine,name,width){root=after;const browser=await engine.launch(name==='chromium'?{args:['--ignore-certificate-errors']}:{});
  try{const ctx=await browser.newContext({viewport:{width,height:852},deviceScaleFactor:1,ignoreHTTPSErrors:true,locale:'ru-RU',serviceWorkers:'block'});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(String(e)));await p.goto(url);await waitReady(p);await setDate(p);assert.equal(await p.locator('.version-label').textContent(),'0.4.7');assert.equal(await p.locator('#openData').count(),0);
- for(const [mode,count,label] of [['month',42,'Предыдущий месяц'],['week',7,'Предыдущая неделя'],['day',1,'Предыдущий день'],['year',12,'Предыдущий год']]){await p.locator('[data-mode='+mode+']').click();assert.equal(await p.locator('#grid button').count(),count);assert.equal(await p.locator('#prev').getAttribute('aria-label'),label);await noOverflow(p);await capture(p,name+'-'+width+'-'+mode);}
+ for(const [mode,count,label] of [['month',42,'Предыдущий месяц'],['week',7,'Предыдущая неделя'],['day',1,'Предыдущий день'],['year',12,'Предыдущий год']]){await p.locator('[data-mode='+mode+']').click();assert.equal(await p.locator('#grid button').count(),count);assert.equal(await p.locator('#prev').getAttribute('aria-label'),label);await noOverflow(p);await filterTextFits(p);if(mode==='year')assert.equal(await p.locator('.mini small').first().evaluate(el=>getComputedStyle(el).textTransform),'none');await capture(p,name+'-'+width+'-'+mode);}
  await p.locator('[data-mode=month]').click();
  for(const id of ['prev','next','add','jump']){const result=await p.locator('#'+id).evaluate(el=>{const s=el.querySelector('svg'),r=s.getBoundingClientRect(),b=el.getBoundingClientRect();return {center:Math.abs(r.y+r.height/2-b.y-b.height/2),height:b.height}});assert.ok(result.center<=1.5,id+' vertical center');assert.ok(result.height>=44,id+' target height');}
  await p.locator('#add').click();await p.locator('#title').fill('QA событие');await p.locator('#allDay').check();await capture(p,name+'-'+width+'-editor');await p.locator('#form .save').click();await p.locator('#editor').waitFor({state:'hidden'});assert.equal(await p.locator('.event').count(),1);
  const baseline=await p.locator('.day').evaluateAll(nodes=>{const a=nodes.find(x=>x.dataset.date==='2026-12-09'),b=nodes.find(x=>x.dataset.date==='2026-12-10');const offset=x=>x.querySelector('.day-number').getBoundingClientRect().top-x.getBoundingClientRect().top;return Math.abs(offset(a)-offset(b));});assert.ok(baseline<1,'day labels misaligned');
- await p.locator('#search').fill('QA');await noOverflow(p);await p.locator('#clearFilters').click();assert.equal(await p.locator('#search').inputValue(),'');
+ await p.locator('#search').fill('QA');await noOverflow(p);await filterTextFits(p);await capture(p,name+'-'+width+'-filtered');await p.locator('#clearFilters').click();assert.equal(await p.locator('#search').inputValue(),'');
  await p.locator('#dataPanel summary').click();assert.ok(await p.locator('#dataPanel').evaluate(x=>x.open));await noOverflow(p);await capture(p,name+'-'+width+'-backup');
  assert.deepEqual(errors,[]);await ctx.close();console.log('PASS',name,width);
  }finally{await browser.close()}}

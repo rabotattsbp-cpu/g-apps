@@ -62,3 +62,13 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 @media(max-width:360px){.filters:has(#clearFilters:not([hidden])){grid-template-columns:minmax(0,1fr) 44px;gap:6px}.filters:has(#clearFilters:not([hidden])) #search{grid-column:1/-1}.filters:has(#clearFilters:not([hidden])) #filter{grid-column:1}.filters:has(#clearFilters:not([hidden])) #clearFilters{grid-column:2}.grid.year .mini{font-size:13px}.mini small{font-size:10px}.brand{gap:4px}.data-actions{grid-template-columns:1fr}}
 
 @media(max-width:360px){.filters:not(:has(#clearFilters:not([hidden]))){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+
+/* 0.4.7 QA: preserve complete Russian filter labels on narrow screens. */
+.filters:not(:has(#clearFilters:not([hidden]))){grid-template-columns:minmax(0,1fr) minmax(178px,1fr)}
+.filters #filter{padding-inline-start:9px}
+.filters:has(#clearFilters:not([hidden])){grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.filters:has(#clearFilters:not([hidden])) #search{grid-column:1/-1}
+.filters:has(#clearFilters:not([hidden])) #filter{grid-column:1}
+.filters:has(#clearFilters:not([hidden])) #clearFilters{grid-column:2}
+@media(max-width:375px){.filters:not(:has(#clearFilters:not([hidden]))){grid-template-columns:minmax(0,1fr)}}
+.grid.year .mini small{text-transform:none}
