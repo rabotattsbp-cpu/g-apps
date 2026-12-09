@@ -43,7 +43,7 @@ try{
     data.invalid=true;await check("недоступна");data.invalid=false;
     data.version="0.1.0";await check("обновлений нет");
     data.version=next;await check("недоступна");assert.equal(page.url(),root);
-    data.html=nextHtml;await page.locator("#check-update").click();await page.waitForURL("**/index.html?release="+next);await text(".tag",next);await text("#update-status","обновлений нет");
+    data.html=nextHtml;await page.clock.install();await page.clock.fastForward(61000);await page.waitForURL("**/index.html?release="+next);await text(".tag",next);await text("#update-status","обновлений нет");
     data.html=html;await page.goto(root+"index.html?release="+next);await text("#update-status","недоступна");data.html=nextHtml;await check("Новая сборка ещё распространяется");assert.equal(await page.locator(".tag").textContent(),release);
     assert.deepEqual(errors,[]);await context.close();console.log(name+" cycle "+cycle+" PASS: dashboard, CI, rate limit, escaped data, invalid version, downgrade, inconsistent release, upgrade, loop guard");
    }
