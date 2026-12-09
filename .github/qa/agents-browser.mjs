@@ -29,6 +29,7 @@ try{
     const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const page=await context.newPage(),errors=[];
     page.on("pageerror",error=>errors.push(String(error)));
+    await page.clock.install();
     await context.route("https://api.github.com/**",async route=>{
      const u=route.request().url();
      const payload=u.includes("/actions/runs?")?{workflow_runs:[{id:123,name:"<img src=x onerror=alert(1)>",status:"completed",conclusion:"success",head_sha:"a".repeat(40),created_at:"2026-12-09T12:00:00Z"}]}:{visibility:"public",default_branch:"main"};
@@ -43,7 +44,7 @@ try{
     data.invalid=true;await check("недоступна");data.invalid=false;
     data.version="0.1.0";await check("обновлений нет");
     data.version=next;await check("недоступна");assert.equal(page.url(),root);
-    data.html=nextHtml;await page.clock.install();await page.clock.fastForward(61000);await page.waitForURL("**/index.html?release="+next);await text(".tag",next);await text("#update-status","обновлений нет");
+    data.html=nextHtml;await page.clock.fastForward(61000);await page.waitForURL("**/index.html?release="+next);await text(".tag",next);await text("#update-status","обновлений нет");
     data.html=html;await page.goto(root+"index.html?release="+next);await text("#update-status","недоступна");data.html=nextHtml;await check("Новая сборка ещё распространяется");assert.equal(await page.locator(".tag").textContent(),release);
     assert.deepEqual(errors,[]);await context.close();console.log(name+" cycle "+cycle+" PASS: dashboard, CI, rate limit, escaped data, invalid version, downgrade, inconsistent release, upgrade, loop guard");
    }
