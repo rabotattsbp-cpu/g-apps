@@ -60,3 +60,5 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 #editor .sectionhead,#dateDialog .sectionhead{align-items:center}.sectionhead h2{min-width:0;overflow-wrap:anywhere;line-height:1.2}#dateDialog .sectionhead h2{margin:0}.editor-context{line-height:1.4}.category-chip{line-height:1.25}.editor-actions .save,#dateDialog .save{min-height:48px}
 .event .time{line-height:1.3;overflow-wrap:anywhere}.timeline-title{line-height:1.3}.hour{font-variant-numeric:tabular-nums}.slot{min-width:0;text-overflow:ellipsis}
 @media(max-width:360px){.filters:has(#clearFilters:not([hidden])){grid-template-columns:minmax(0,1fr) 44px;gap:6px}.filters:has(#clearFilters:not([hidden])) #search{grid-column:1/-1}.filters:has(#clearFilters:not([hidden])) #filter{grid-column:1}.filters:has(#clearFilters:not([hidden])) #clearFilters{grid-column:2}.grid.year .mini{font-size:13px}.mini small{font-size:10px}.brand{gap:4px}.data-actions{grid-template-columns:1fr}}
+
+@media(max-width:360px){.filters:not(:has(#clearFilters:not([hidden]))){grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
