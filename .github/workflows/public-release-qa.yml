@@ -1,0 +1,66 @@
+name: Public release QA
+on:
+  push:
+    branches: [main, qa/hybrid-public-ci]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eu
+          for f in calendar/*.mjs calendar/sw.js alarm/sw.js; do node --check "$f"; done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync as read, existsSync} from 'node:fs';
+          const text = p => read(p,'utf8');
+          for (const app of ['alarm','calendar']) {
+            const manifest = JSON.parse(text(app+'/manifest.webmanifest'));
+            assert.ok(manifest.name);
+            for (const f of ['index.html','sw.js','icon.svg']) assert.ok(existsSync(app+'/'+f));
+          }
+          const build = JSON.parse(text('alarm/version.json')).build;
+          assert.match(build,/^[a-f0-9]{40}$/);
+          assert.ok(text('alarm/sw.js').includes('BUILD="'+build+'"'));
+          assert.ok(text('alarm/index.html').includes('name="g-alarm-build" content="'+build+'"'));
+          const sw = text('calendar/sw.js');
+          const version = sw.match(/CACHE="g-calendar-web-([^"]+)"/)?.[1];
+          assert.ok(version);
+          assert.ok(text('calendar/index.html').includes('app.mjs?v='+version));
+          for (const match of sw.matchAll(/"\.\/([^"?]+)(?:\?[^"]*)?"/g)) assert.ok(existsSync('calendar/'+match[1]),match[1]);
+          JS
+      - name: Check published pages (scheduled and manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -eu
+          for app in alarm calendar; do
+            for file in index.html sw.js manifest.webmanifest; do
+              curl --fail --silent --show-error --retry 3 "https://rabotattsbp-cpu.github.io/g-apps/$app/$file" -o "/tmp/$app-$file"
+            done
+          done
+          curl --fail --silent --show-error --retry 3 https://rabotattsbp-cpu.github.io/g-apps/alarm/version.json -o /tmp/alarm-version.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync as read} from 'node:fs';
+          const t = p => read('/tmp/'+p,'utf8');
+          const build = JSON.parse(t('alarm-version.json')).build;
+          assert.match(build,/^[a-f0-9]{40}$/);
+          assert.ok(t('alarm-sw.js').includes('BUILD="'+build+'"'));
+          assert.ok(t('alarm-index.html').includes('name="g-alarm-build" content="'+build+'"'));
+          const v = t('calendar-sw.js').match(/CACHE="g-calendar-web-([^"]+)"/)?.[1];
+          assert.ok(v && t('calendar-index.html').includes('app.mjs?v='+v));
+          for (const app of ['alarm','calendar']) assert.ok(JSON.parse(t(app+'-manifest.webmanifest')).name);
+          JS
