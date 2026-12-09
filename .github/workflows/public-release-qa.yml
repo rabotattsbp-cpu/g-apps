@@ -42,13 +42,12 @@ jobs:
           assert.ok(text('calendar/index.html').includes('app.mjs?v='+version));
           for (const match of sw.matchAll(/"\.\/([^"?]+)(?:\?[^"]*)?"/g)) assert.ok(existsSync('calendar/'+match[1]),match[1]);
           JS
-      - name: Check published pages (scheduled and manual)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Check published pages (all runs)
         run: |
           set -eu
           for app in alarm calendar; do
             for file in index.html sw.js manifest.webmanifest; do
-              curl --fail --silent --show-error --retry 3 "https://rabotattsbp-cpu.github.io/g-apps/$app/$file" -o "/tmp/$app-$file"
+              curl --fail --silent --show-error --retry 3 --connect-timeout 10 --max-time 30 "https://rabotattsbp-cpu.github.io/g-apps/$app/$file" -o "/tmp/$app-$file"
             done
           done
           curl --fail --silent --show-error --retry 3 https://rabotattsbp-cpu.github.io/g-apps/alarm/version.json -o /tmp/alarm-version.json
