@@ -12,7 +12,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,4 +62,42 @@ jobs:
           const v = t('calendar-sw.js').match(/CACHE="g-calendar-web-([^"]+)"/)?.[1];
           assert.ok(v && t('calendar-index.html').includes('app.mjs?v='+v));
           for (const app of ['alarm','calendar']) assert.ok(JSON.parse(t(app+'-manifest.webmanifest')).name);
+          JS
+      - name: Stress published update consistency
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const base = new URL('https://rabotattsbp-cpu.github.io/g-apps/');
+          async function get(path, round) {
+            const url = new URL(path, base);
+            url.searchParams.set('_qa', String(Date.now())+'-'+round);
+            const response = await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)});
+            assert.equal(response.status,200,path);
+            assert.equal(new URL(response.url).origin,base.origin,path);
+            const data = await response.text();
+            assert.ok(data.length > 0 && data.length < 524288,path);
+            const type = response.headers.get('content-type') || '';
+            if(path.endsWith('.mjs') || path.endsWith('.js')) assert.match(type,/javascript|ecmascript/i,path);
+            if(path.endsWith('.html')) assert.match(type,/text\/html/i,path);
+            if(path.endsWith('.json') || path.endsWith('.webmanifest')) assert.match(type,/json|manifest/i,path);
+            return data;
+          }
+          for(let round=1;round<=3;round++){
+            const [manifest,html,worker,cal,sw] = await Promise.all(['alarm/version.json','alarm/index.html','alarm/sw.js','calendar/index.html','calendar/sw.js'].map(p=>get(p,round)));
+            const build=JSON.parse(manifest).build;
+            assert.match(build,/^[a-f0-9]{40}$/);
+            assert.ok(html.includes('name="g-alarm-build" content="'+build+'"'));
+            assert.ok(worker.includes('BUILD="'+build+'"'));
+            const v=sw.match(/CACHE="g-calendar-web-([^"]+)"/)?.[1];
+            assert.ok(v && cal.includes('app.mjs?v='+v));
+            const files=[...sw.matchAll(/"\.\/([^"?]+)(?:\?[^"]*)?"/g)].map(m=>m[1]);
+            assert.ok(files.includes('app.mjs') && files.includes('index.html'));
+            await Promise.all([...new Set(files)].map(f=>get('calendar/'+f,round)));
+            const [again,calAgain]=await Promise.all([get('alarm/version.json',round),get('calendar/sw.js',round)]);
+            assert.equal(JSON.parse(again).build,build,'Alarm changed during verification');
+            const hash=s=>createHash('sha256').update(s).digest('hex');
+            assert.equal(hash(calAgain),hash(sw),'Calendar changed during verification');
+            console.log('Update consistency round '+round+' passed');
+          }
           JS
