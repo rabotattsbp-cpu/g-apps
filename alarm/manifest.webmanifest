@@ -1,0 +1,17 @@
+{
+  "name": "G Alarm",
+  "short_name": "G Alarm",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090e16",
+  "theme_color": "#090e16",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
