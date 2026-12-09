@@ -5,10 +5,10 @@ import assert from "node:assert/strict";
 const html=await readFile("agents/index.html","utf8");
 const manifest=JSON.parse(await readFile("agents/manifest.webmanifest","utf8"));
 const release=JSON.parse(await readFile("agents/version.json","utf8")).version;
-assert.equal(release,"0.1.1");
+assert.equal(release,"0.1.2");
 assert.equal(manifest.scope,"./");assert.equal(manifest.start_url,"./");
 assert.ok(html.includes('name="g-agents-version" content="'+release+'"'));
-const next="0.1.2",nextHtml=html.replaceAll(release,next);
+const next="0.1.3",nextHtml=html.replaceAll(release,next);
 let data={version:release,html,invalid:false,githubError:false};
 const server=createServer(async(req,res)=>{
  const u=new URL(req.url,"http://127.0.0.1");
@@ -38,7 +38,10 @@ try{
     const text=async(selector,value)=>page.waitForFunction(([s,v])=>document.querySelector(s)?.textContent.includes(v),[selector,value],{timeout:15000});
     const check=async(value)=>{await page.locator("#check-update").click();await text("#update-status",value)};
     await page.goto(root);await text("#summary","4/4");await text("#update-status","обновлений нет");
-    assert.equal(await page.locator("#repos .repo").count(),4);assert.equal(await page.locator("#log img").count(),0);
+    assert.equal(await page.locator("#repos .repo").count(),4);
+    const palette=await page.locator(".role[data-agent]").evaluateAll(nodes=>Object.fromEntries(nodes.map(n=>[n.dataset.agent,getComputedStyle(n).getPropertyValue("--agent-color").trim().toUpperCase()])));
+    assert.deepEqual(palette,{director:"#A78BFA",developer:"#60A5FA",inspector:"#34D399",orchestrator:"#FBBF24",journal:"#2DD4BF"});
+    assert.equal(await page.locator(".role .symbol svg").count(),5);assert.equal(await page.locator("#log img").count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     data.githubError=true;await page.locator("#refresh").click();await text("#summary","0/4");await text("#repos","Лимит API");data.githubError=false;
     data.invalid=true;await check("недоступна");data.invalid=false;
