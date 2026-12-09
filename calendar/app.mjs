@@ -11,12 +11,13 @@ const $=id=>document.getElementById(id), SIGNAL="g-calendar.storage.revision", V
 let selected=localToday(),mode="month",events=[],blocked=true,editing=null,externalChange=false,store=null,snapshot=null,busy=false,pendingRefresh=false,onIdle=()=>{},channel=null,initialDraft=null,suppressClickUntil=0;
 const formats=new Map();const format=(d,opts)=>{const key=JSON.stringify(opts);if(!formats.has(key))formats.set(key,new Intl.DateTimeFormat("ru-RU",{...opts,timeZone:"UTC"}));return formats.get(key).format(new Date(d+"T12:00:00Z"))};
 try{const view=readView(sessionStorage.getItem(VIEW_KEY),selected);selected=view.date;mode=view.mode}catch{}
+function weekTitle(days){const a=days[0],b=days.at(-1),nbsp=s=>s.replace(/\s+/gu,"\u00a0");if(a===b)return nbsp(format(a,{day:"numeric",month:"short",year:"numeric"}));if(a.slice(0,7)===b.slice(0,7))return Number(a.slice(8))+"–"+nbsp(format(b,{day:"numeric",month:"short"}))+" "+nbsp(format(b,{year:"numeric"}));const crossYear=a.slice(0,4)!==b.slice(0,4);return nbsp(format(a,{day:"numeric",month:"short",...(crossYear?{year:"numeric"}:{})}))+" — "+nbsp(format(b,{day:"numeric",month:"short",year:"numeric"}))}
 function rememberView(){try{sessionStorage.setItem(VIEW_KEY,serializeView(selected,mode))}catch{}}
 const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 function status(message){$("status").textContent=message}
 function useSnapshot(next){snapshot=next;events=next.events;blocked=false;$("storageInfo").textContent="Локальное хранилище · "+events.length+" событий · ревизия "+next.revision;document.body.dataset.storage="ready"}
 function controls(){
- $("add").disabled=blocked||busy;for(const b of $("categoryChoices").querySelectorAll("button"))b.disabled=busy;for(const id of ["exportBackup","importBackup","importMode"])$(id).disabled=blocked||busy;
+ $("add").disabled=blocked||busy;for(const b of $("categoryChoices").querySelectorAll("button"))b.disabled=busy;for(const id of ["exportBackup","importBackup","importMode","chooseBackup"])$(id).disabled=blocked||busy;
  for(const el of document.querySelectorAll(".event,.slot"))el.disabled=blocked||busy;
  $("undoRestore").disabled=blocked||busy||snapshot?.rollback==null;
  for(const id of ["title","date","note","allDay","category","cancel","remove"])$(id).disabled=busy;
@@ -35,7 +36,7 @@ function dayButton(d,inMonth=true,markers=new Map()){const items=markers.get(d),
 function render(){
  rememberView();$("todayLabel").textContent=format(localToday(),{weekday:"long",day:"numeric",month:"long"});
  const y=Number(selected.slice(0,4)),m=Number(selected.slice(5,7)),week=weekGrid(selected).filter(Boolean);
- $("month").textContent=mode==="year"?String(y):mode==="day"?format(selected,{day:"numeric",month:"long"}):mode==="week"?format(week[0],{day:"numeric",month:"short"})+" — "+format(week.at(-1),{day:"numeric",month:"short",year:"numeric"}):format(selected,{month:"long",year:"numeric"});
+ $("month").textContent=mode==="year"?String(y):mode==="day"?format(selected,{day:"numeric",month:"long"}):mode==="week"?weekTitle(week):format(selected,{month:"long",year:"numeric"});
  const prevLabel={day:"Предыдущий день",week:"Предыдущая неделя",month:"Предыдущий месяц",year:"Предыдущий год"},nextLabel={day:"Следующий день",week:"Следующая неделя",month:"Следующий месяц",year:"Следующий год"};$("prev").setAttribute("aria-label",prevLabel[mode]);$("next").setAttribute("aria-label",nextLabel[mode]);$("month").textContent=$("month").textContent.replace(/^./u,c=>c.toLocaleUpperCase("ru-RU"));
  $("prev").disabled=!moveDate(selected,mode,-1);$("next").disabled=!moveDate(selected,mode,1);$("selected").textContent=format(selected,{weekday:"long",day:"numeric",month:"long"});
  for(const b of $("modes").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
@@ -72,6 +73,7 @@ $("remove").onclick=()=>{if(busy||!editing||!confirm("Удалить событ�
 window.addEventListener("storage",e=>{if(e.key===SIGNAL||e.key===null)void refresh();if(e.key===LEGACY_KEY&&snapshot)status("Старое приложение изменило прежнее хранилище. Эти изменения не перенесены автоматически; закрой старую версию.")});
 window.addEventListener("focus",()=>refresh());document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")void refresh()});
 $("exportBackup").onclick=()=>{void operation(async()=>{try{const latest=await store.read();const raw=makeBackup(latest.events),url=URL.createObjectURL(new Blob([raw],{type:"application/json"})),link=node("a");link.href=url;link.download="g-calendar-"+localToday()+".json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status("Резервная копия подготовлена. Проверь сохранение файла в браузере.")}catch(e){status(e.message)}})};
+$("chooseBackup").onclick=()=>{if(!$("importBackup").disabled)$("importBackup").click()};
 $("importBackup").onchange=()=>{const file=$("importBackup").files?.[0],mode=$("importMode").value;$("importBackup").value="";if(!file)return;void operation(async()=>{try{if(file.size>MAX_BACKUP_BYTES)throw Error("Файл превышает 32 МБ");const incoming=readBackup(await file.text());const next=mode==="replace"?incoming:mergeBackup(events,incoming);if(!confirm(mode==="replace"?"Заменить все события ("+events.length+") резервной копией ("+incoming.length+")?":"Добавить события из копии ("+incoming.length+") без перезаписи существующих?"))return;await persist(next,true);status("Копия восстановлена. До следующего изменения доступна отмена.");render()}catch(e){status("Импорт отменён: "+e.message)}})};
 $("undoRestore").onclick=()=>{if(!confirm("Отменить последнее восстановление?"))return;void operation(async()=>{try{useSnapshot(await store.undo(snapshot.revision));notify();status("Восстановление отменено.");render()}catch(e){pendingRefresh=true;status(e.message)}})};
 

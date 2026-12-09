@@ -72,3 +72,6 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .filters:has(#clearFilters:not([hidden])) #clearFilters{grid-column:2}
 @media(max-width:375px){.filters:not(:has(#clearFilters:not([hidden]))){grid-template-columns:minmax(0,1fr)}}
 .grid.year .mini small{text-transform:none}
+
+/* 0.4.7: localized backup picker and stable week labels */
+.data-panel .restore-label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}.data-panel .restore-button{width:100%;min-height:44px;text-align:center}.month h1{overflow-wrap:normal}
