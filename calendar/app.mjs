@@ -1,9 +1,9 @@
-import {localToday,validDate,monthGrid,weekGrid,moveDate,CATEGORIES,validateEvent,eventsFor,searchEvents,timeline} from "./core.mjs?v=0.4.5";
-import {shiftDay} from "./core.mjs?v=0.4.5";
-import {dayMarkers,summaryText,readView,serializeView,emptyAgenda,draftSignature,swipeDirection} from "./ui.mjs?v=0.4.5";
-import {openStorage,LEGACY_KEY} from "./storage.mjs?v=0.4.5";
-import {makeBackup,readBackup,mergeBackup,MAX_BACKUP_BYTES} from "./backup.mjs?v=0.4.5";
-import {createUpdatePoller,UPDATE_INTERVAL} from "./update.mjs?v=0.4.5";
+import {localToday,validDate,monthGrid,weekGrid,moveDate,CATEGORIES,validateEvent,eventsFor,searchEvents,timeline} from "./core.mjs?v=0.4.6";
+import {shiftDay} from "./core.mjs?v=0.4.6";
+import {dayMarkers,summaryText,readView,serializeView,emptyAgenda,draftSignature,swipeDirection} from "./ui.mjs?v=0.4.6";
+import {openStorage,LEGACY_KEY} from "./storage.mjs?v=0.4.6";
+import {makeBackup,readBackup,mergeBackup,MAX_BACKUP_BYTES} from "./backup.mjs?v=0.4.6";
+import {createUpdatePoller,UPDATE_INTERVAL} from "./update.mjs?v=0.4.6";
 const $=id=>document.getElementById(id), SIGNAL="g-calendar.storage.revision", VIEW_KEY="g-calendar.view.v1";
 let selected=localToday(),mode="month",events=[],blocked=true,editing=null,externalChange=false,store=null,snapshot=null,busy=false,pendingRefresh=false,onIdle=()=>{},channel=null,initialDraft=null,suppressClickUntil=0;
 const formats=new Map();const format=(d,opts)=>{const key=JSON.stringify(opts);if(!formats.has(key))formats.set(key,new Intl.DateTimeFormat("ru-RU",{...opts,timeZone:"UTC"}));return formats.get(key).format(new Date(d+"T12:00:00Z"))};
@@ -59,7 +59,6 @@ function openEditor(e=null){if(busy||blocked)return;editing=e?.id??null;$("edito
 for(const [id,title] of Object.entries(CATEGORIES)){for(const target of ["category","filter"]){const o=node("option","",title);o.value=id;$(target).append(o)}const chip=node("button","category-chip cat-"+id,title);chip.type="button";chip.dataset.category=id;chip.onclick=()=>{$("category").value=id;paintCategories()};$("categoryChoices").append(chip)}
 $("category").onchange=paintCategories;$("date").onchange=editorContext;$("clearFilters").onclick=()=>{$("search").value="";$("filter").value="all";render()};
 $("jump").onclick=()=>{$("jumpDate").value=selected;$("jumpError").textContent="";$("dateDialog").showModal()};$("closeJump").onclick=()=>$("dateDialog").close();$("jumpForm").onsubmit=e=>{e.preventDefault();const d=$("jumpDate").value;if(!validDate(d)){$("jumpError").textContent="Выбери корректную дату";return}$("dateDialog").close();select(d)};
-$("openData").onclick=()=>{const p=$("dataPanel");p.open=true;p.scrollIntoView({block:"start"});p.querySelector("summary").focus({preventScroll:true})};
 $("grid").addEventListener("keydown",e=>{if(!e.target.matches(".day")||mode==="year")return;const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:mode==="day"?-1:-7,ArrowDown:mode==="day"?1:7}[e.key];if(delta===undefined)return;e.preventDefault();const d=shiftDay(e.target.dataset.date||selected,delta);if(d)select(d,true)});
 $("modes").onclick=e=>{const b=e.target.closest("button[data-mode]");if(b)setMode(b.dataset.mode)};$("search").oninput=render;$("filter").onchange=render;$("allDay").onchange=toggleTime;
 $("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("today").onclick=()=>select(localToday());$("add").onclick=()=>openEditor();$("cancel").onclick=requestEditorClose;
