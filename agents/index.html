@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090e16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="g-agents-version" content="0.1.3"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>G Agents</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090e16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="g-agents-version" content="0.1.4"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>G Agents</title>
 <style>
 :root{color-scheme:dark;--bg:#090e16;--panel:#131e30;--muted:#a2b3c9;--line:#28384d;--blue:#8dc7ff;--green:#61d6a5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fc;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:760px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}h1{font-size:36px;letter-spacing:-1.6px;margin:12px 0 4px}h2{font-size:19px;margin:26px 0 12px}p{line-height:1.55;margin:6px 0}small,.muted{color:var(--muted);font-size:13px}a{color:var(--blue)}.top,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin:10px 0}.role{display:flex;gap:14px;align-items:center}.symbol{border-radius:17px;width:50px;height:50px;display:grid;place-items:center;font-size:23px;background:#23334d;flex-shrink:0}.role strong{font-size:17px}.role p{font-size:13px;color:var(--muted)}button{appearance:none;min-height:44px;background:#234b7d;color:white;border:1px solid #416b9d;border-radius:22px;padding:10px 17px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:2px solid #8dc7ff;outline-offset:3px}.repo{display:grid;gap:7px}.repo a{overflow-wrap:anywhere}.status{font-size:13px;color:#b6c7df}.ok{color:var(--green)}.bad{color:#ffaeae}.pending{color:#f6cb86}.tag{border:1px solid var(--line);border-radius:12px;padding:5px 9px;font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.log{list-style:none;padding:0;margin:8px 0}.log li{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.log li:last-child{border:0}.mark{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:600}footer{margin-top:24px;color:var(--muted);font-size:12px} [hidden]{display:none!important}
 
@@ -25,14 +25,14 @@ details{margin-top:9px;border:1px solid var(--line);border-radius:16px;backgroun
 @media(max-width:350px){main{padding-left:10px;padding-right:10px}.role{gap:7px;padding:9px}.role .symbol{width:36px;height:36px}.role strong{font-size:14px}.role-head a{font-size:10px}.version-tools{gap:3px}#check-update{padding:0 7px}.intro{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body><main>
-<div class="top"><a href="../">‹ G Apps</a><div class="version-tools"><span class="tag">Версия 0.1.3</span><button id="check-update" type="button" aria-label="Обновить данные и проверить версию"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M4.6 8a8 8 0 0 1 13.2-3L20 8M4 16l2.2 3A8 8 0 0 0 19.4 16"/></svg>Обновить</button></div></div><div class="mark">G CONTROL CENTER</div><h1>G Agents</h1><p class="muted intro">Управление разработкой · реальные данные GitHub</p><p id="update-status" class="muted quiet" role="status">Версия 0.1.3 · проверка обновлений</p><div class="agents-title"><h2>Агенты</h2><small id="metric-status" role="status">Получение показателей…</small></div><div id="agent-list"><section class="card role" data-agent="director"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5a3 3 0 0 0-5.8-1 4 4 0 0 0-3.1 6.8 4 4 0 0 0 1.1 6.6A4 4 0 0 0 12 18ZM12 8h5l3-3M12 12h8M12 16h5l3 3"/></svg></div><div class="role-body"><div class="role-head"><strong>G Director</strong><a href="https://github.com/rabotattsbp-cpu/g-agents/pull/1">Задачи и PR</a></div><p>Планирование · GPT / локальная модель</p><div class="metric-line"><progress max="100" value="0" aria-label="Точность планирования: данные пока не получены"></progress><span class="metric-value">—</span></div><p class="metric-caption">Точность планирования · нет данных</p></div></section>
+<div class="top"><a href="../">‹ G Apps</a><div class="version-tools"><span class="tag">Версия 0.1.4</span><button id="check-update" type="button" aria-label="Обновить данные и проверить версию"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M4.6 8a8 8 0 0 1 13.2-3L20 8M4 16l2.2 3A8 8 0 0 0 19.4 16"/></svg>Обновить</button></div></div><div class="mark">G CONTROL CENTER</div><h1>G Agents</h1><p class="muted intro">Управление разработкой · реальные данные GitHub</p><p id="update-status" class="muted quiet" role="status">Версия 0.1.4 · проверка обновлений</p><div class="agents-title"><h2>Агенты</h2><small id="metric-status" role="status">Получение показателей…</small></div><div id="agent-list"><section class="card role" data-agent="director"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5a3 3 0 0 0-5.8-1 4 4 0 0 0-3.1 6.8 4 4 0 0 0 1.1 6.6A4 4 0 0 0 12 18ZM12 8h5l3-3M12 12h8M12 16h5l3 3"/></svg></div><div class="role-body"><div class="role-head"><strong>G Director</strong><a href="https://github.com/rabotattsbp-cpu/g-agents/pull/1">Задачи и PR</a></div><p>Планирование · GPT / локальная модель</p><div class="metric-line"><progress max="100" value="0" aria-label="Точность планирования: данные пока не получены"></progress><span class="metric-value">—</span></div><p class="metric-caption">Точность планирования · нет данных</p></div></section>
 <section class="card role" data-agent="developer"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></div><div class="role-body"><div class="role-head"><strong>G Developer</strong><a href="https://github.com/rabotattsbp-cpu/g-agents/branches">Рабочие ветки</a></div><p>Разработка · GPT / локальная модель</p><div class="metric-line"><progress max="100" value="0" aria-label="Решение задач и исправлений: данные пока не получены"></progress><span class="metric-value">—</span></div><p class="metric-caption">Решение задач и исправлений · нет данных</p></div></section>
 <section class="card role" data-agent="inspector"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6L12 2ZM8 12l3 3 5-6"/></svg></div><div class="role-body"><div class="role-head"><strong>G Inspector</strong><a href="https://chatgpt.com/">ChatGPT</a></div><p>Контроль · ручной и плановый режим</p><div class="metric-line"><progress max="100" value="0" aria-label="Точность ролевых испытаний: данные пока не получены"></progress><span class="metric-value">—</span></div><p class="metric-caption">Точность ролевых испытаний · нет данных</p></div></section>
 <section class="card role" data-agent="orchestrator"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5m-7 5v-5h14v5M9 1h6v6H9ZM2 17h6v6H2Zm14 0h6v6h-6Z"/></svg></div><div class="role-body"><div class="role-head"><strong>G Orchestrator</strong><a href="https://github.com/rabotattsbp-cpu/g-agents/pull/1">Код и CI</a></div><p>Системный модуль · координация</p><div class="metric-line"><progress max="100" value="0" aria-label="Проверенные критерии: данные пока не получены"></progress><span class="metric-value">—</span></div><p class="metric-caption">Проверенные критерии · нет данных</p></div></section>
 <section class="card role" data-agent="journal"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-4 16-4 16 0s-16 4-16 0v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></div><div class="role-body"><div class="role-head"><strong>G Journal</strong><a href="https://github.com/rabotattsbp-cpu/g-agents/commits/feature/orchestrator-0.1">История</a></div><p>Системный модуль · память</p><div class="metric-line"><progress max="100" value="0" aria-label="Проверенные критерии: данные пока не получены"></progress><span class="metric-value">—</span></div><p class="metric-caption">Проверенные критерии · нет данных</p></div></section>
-</div><details id="metric-details"><summary>Показатели и источники</summary><p id="metric-source" class="muted">Ожидание данных.</p><p>Проценты ролей — доля решённых задач в измеренном наборе, не IQ и не готовность версии 1.0. Orchestrator и Journal — доля подтверждённых критериев из отдельного контрольного списка. Нагрузка процессов и фонового Inspector недоступна: телеметрия не подключена.</p><div id="metric-criteria"></div></details><details id="ci-details"><summary>Репозитории и журнал CI <span id="ci-mini" class="muted"></span></summary><p id="summary" class="muted" role="status" aria-live="polite">Данные ещё не получены.</p><div id="repos"></div>
+</div><details id="metric-details"><summary>Показатели и источники</summary><p id="metric-source" class="muted">Ожидание данных.</p><p>Проценты ролей — доля решённых задач в измеренном наборе, не IQ и не готовность версии 1.0. Orchestrator и Journal — доля подтверждённых критериев из отдельного контрольного списка. Ролевые оценки автоматически поступают из четырёх успешных прогонов CI на текущем коммите. Системные критерии имеют отдельную дату проверки. Нагрузка процессов и фонового Inspector недоступна: телеметрия не подключена.</p><div id="metric-criteria"></div></details><details id="ci-details"><summary>Репозитории и журнал CI <span id="ci-mini" class="muted"></span></summary><p id="summary" class="muted" role="status" aria-live="polite">Данные ещё не получены.</p><div id="repos"></div>
 <h2>Журнал CI</h2><section class="card"><p class="muted">Последние полученные запуски GitHub Actions; не журнал мыслей или действий ИИ.</p><ul class="log" id="log"></ul></section></details>
-<footer>CI и актуальность среза проверяются при открытии и обновлении. Версия — автоматически раз в минуту. Нет живой телеметрии. Панель только для чтения.</footer>
+<footer>CI — при открытии и обновлении. Ролевые оценки — автоматически каждые 15 минут на открытой панели. Версия — раз в минуту. Нет живой телеметрии.</footer>
 </main><script>
 "use strict";
 const names=["g-core","g-alarm","g-calendar","g-apps","g-agents"],owner="rabotattsbp-cpu",repos=document.getElementById("repos"),log=document.getElementById("log"),summary=document.getElementById("summary"),button=document.getElementById("check-update");let running=false;
@@ -45,7 +45,7 @@ async function refresh(){if(running)return;running=true;summary.textContent="П�
 
 
 // Independent version polling; network-only dashboard, no service-worker cache.
-const RELEASE="0.1.3",base=new URL("./",location.href),updateStatus=document.getElementById("update-status");
+const RELEASE="0.1.4",base=new URL("./",location.href),updateStatus=document.getElementById("update-status");
 let checking=false,lastCheck=0,updateTimer=null;
 async function checkUpdate(force=false){
  if(checking||document.hidden||!navigator.onLine||(!force&&Date.now()-lastCheck<30000))return;
@@ -76,23 +76,80 @@ window.addEventListener("online",()=>{void checkUpdate(true)});
 
 // A reviewed measurement snapshot is separate from live CI activity; never infer agent workload.
 const metricIds=["director","developer","inspector","orchestrator","journal"],metricStatus=document.getElementById("metric-status"),metricSource=document.getElementById("metric-source");
-let metricBusy=false,metricSnapshot=null;
+let metricBusy=false,metricSnapshot=null,metricTimer=null,lastMetricCheck=0;
+const metricsRepo="g-agents",metricsFullRepo=owner+"/"+metricsRepo,metricBranch="feature/orchestrator-0.1";
+const positive=n=>Number.isSafeInteger(n)&&n>0;
+const shaOK=v=>typeof v==="string"&&v.length===40&&!/[^a-f0-9]/.test(v);
 function validSnapshot(v){
  if(!v||typeof v!=="object"||typeof v.candidateSha!=="string"||v.candidateSha.length!==40||/[^a-f0-9]/.test(v.candidateSha)||typeof v.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||![v.benchmarkRun,v.policyRun].every(n=>Number.isSafeInteger(n)&&n>0)||!v.roles||!v.modules)return false;
  return metricIds.slice(0,3).every(id=>{const x=v.roles[id];return x&&Number.isSafeInteger(x.solved)&&Number.isSafeInteger(x.total)&&x.total>0&&x.total<=10000&&x.solved>=0&&x.solved<=x.total})&&metricIds.slice(3).every(id=>{const x=v.modules[id];return Array.isArray(x)&&x.length>0&&x.length<=20&&x.every(c=>c&&typeof c.label==="string"&&c.label.length<=180&&typeof c.confirmed==="boolean")});
 }
 function renderMetrics(v){
  const details=document.getElementById("metric-criteria");details.replaceChildren();
- for(const id of metricIds){const card=document.querySelector('[data-agent="'+id+'"]'),progress=card.querySelector("progress"),value=card.querySelector(".metric-value"),caption=card.querySelector(".metric-caption");const module=v.modules[id],x=module?{solved:module.filter(c=>c.confirmed).length,total:module.length}:v.roles[id];const pct=Math.round(x.solved/x.total*100);progress.value=pct;value.textContent=pct+"%";caption.textContent=x.solved+"/"+x.total+(module?" критериев подтверждено":" задач решено · с памятью");progress.setAttribute("aria-label",caption.textContent+" ("+pct+"%)");if(module){const h=el("h2",card.querySelector("strong").textContent),ul=el("ul");for(const c of module)ul.append(el("li",(c.confirmed?"✓ ":"○ ")+c.label));details.append(h,ul)}}
- metricSource.replaceChildren(el("span","Срез "+v.date+" · "+v.candidateSha.slice(0,8)+" · "),link("Ролевые испытания","https://github.com/"+owner+"/g-agents/actions/runs/"+v.benchmarkRun),el("span"," · "),link("Программные испытания","https://github.com/"+owner+"/g-agents/actions/runs/"+v.policyRun));
+ for(const id of metricIds){const card=document.querySelector('[data-agent="'+id+'"]'),progress=card.querySelector("progress"),value=card.querySelector(".metric-value"),caption=card.querySelector(".metric-caption");const module=v.modules[id],x=module?{solved:module.filter(c=>c.confirmed).length,total:module.length}:v.roles[id];const pct=Math.round(x.solved/x.total*100);progress.value=pct;value.textContent=pct+"%";caption.textContent=x.solved+"/"+x.total+(module?" критериев · "+(v.moduleDate||v.date):" задач решено · с памятью");progress.setAttribute("aria-label",caption.textContent+" ("+pct+"%)");if(module){const h=el("h2",card.querySelector("strong").textContent),ul=el("ul");for(const c of module)ul.append(el("li",(c.confirmed?"✓ ":"○ ")+c.label));details.append(h,ul)}}
+ metricSource.replaceChildren(el("span","Срез "+v.date+" · "+v.candidateSha.slice(0,8)+" · "),link("Ролевые испытания","https://github.com/"+owner+"/g-agents/actions/runs/"+v.benchmarkRun),el("span"," · "),link("Программные испытания","https://github.com/"+owner+"/g-agents/actions/runs/"+v.policyRun));if(v.moduleCandidateSha){metricSource.append(el("span"," · Системные критерии: "+v.moduleDate+" / "+v.moduleCandidateSha.slice(0,8)+" · "),link("Источник критериев","https://github.com/"+owner+"/g-agents/actions/runs/"+v.modulePolicyRun))}
 }
-async function refreshMetrics(){if(metricBusy)return;metricBusy=true;metricStatus.textContent="Проверка среза…";const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
- try{const response=await fetch(new URL("metrics.json",base),{cache:"no-store",credentials:"omit",redirect:"error",signal:c.signal});if(!response.ok)throw Error("snapshot");const v=await response.json();if(!validSnapshot(v))throw Error("schema");metricSnapshot=v;renderMetrics(v);
-  const [pr,benchmark,policy]=await Promise.all([api("g-agents/pulls/1"),api("g-agents/actions/runs/"+v.benchmarkRun),api("g-agents/actions/runs/"+v.policyRun)]);
-  const same=[benchmark,policy].every((x,i)=>x.id===[v.benchmarkRun,v.policyRun][i]&&x.head_sha===v.candidateSha&&x.status==="completed"&&x.conclusion==="success");
-  metricStatus.textContent=same&&pr.head?.sha===v.candidateSha?"Срез "+v.date+" · актуален":"Исторический срез "+v.date;
+// Read only public Actions metadata and numeric annotations, never job logs or artifacts.
+function boundRun(run,path,sha){
+ return run&&positive(run.id)&&positive(run.run_attempt)&&run.head_sha===sha&&run.head_branch===metricBranch&&run.event==="pull_request"&&run.path===path&&run.repository?.full_name===metricsFullRepo&&run.head_repository?.full_name===metricsFullRepo&&run.status==="completed"&&run.conclusion==="success"&&Array.isArray(run.pull_requests)&&run.pull_requests.some(p=>p.number===1&&p.head?.sha===sha&&p.base?.ref==="main");
+}
+async function newestRun(file,sha){
+ const result=await api(metricsRepo+"/actions/workflows/"+file+"/runs?head_sha="+sha+"&event=pull_request&per_page=5");
+ if(!Array.isArray(result.workflow_runs)||result.workflow_runs.length>5)throw Error("run schema");
+ const run=result.workflow_runs[0];return boundRun(run,".github/workflows/"+file,sha)?run:null;
+}
+async function readAutomaticRoles(pr,fallback){
+ const sha=pr.head?.sha;
+ if(!shaOK(sha)||pr.number!==1||pr.state!=="open"||pr.head?.ref!==metricBranch||pr.head?.repo?.full_name!==metricsFullRepo||pr.base?.ref!=="main"||pr.base?.repo?.full_name!==metricsFullRepo)return null;
+ const [benchmark,policy]=await Promise.all([newestRun("experience-benchmark.yml",sha),newestRun("verify.yml",sha)]);
+ if(!benchmark||!policy)return null;
+ const runJobs=await api(metricsRepo+"/actions/runs/"+benchmark.id+"/attempts/"+benchmark.run_attempt+"/jobs?per_page=10");
+ if(runJobs.total_count!==4||!Array.isArray(runJobs.jobs)||runJobs.jobs.length!==4)throw Error("incomplete benchmark jobs");
+ const seen=new Set(),checkIds=new Set(),jobIds=new Set();
+ const jobs=runJobs.jobs.map(job=>{
+  const match=typeof job.name==="string"&&/^local-model \(([1-4])\)$/.exec(job.name);
+  const check=typeof job.check_run_url==="string"&&/^https:\/\/api\.github\.com\/repos\/rabotattsbp-cpu\/g-agents\/check-runs\/([1-9][0-9]{0,15})$/.exec(job.check_run_url);
+  if(!match||!check||!positive(Number(check[1]))||!positive(job.id)||jobIds.has(job.id)||job.run_id!==benchmark.id||job.run_attempt!==benchmark.run_attempt||job.status!=="completed"||job.conclusion!=="success"||seen.has(match[1])||checkIds.has(check[1]))throw Error("job identity");
+  seen.add(match[1]);checkIds.add(check[1]);jobIds.add(job.id);return {pass:Number(match[1]),checkId:check[1]};
+ });
+ const rows=await Promise.all(jobs.map(async job=>{
+  const data=await api(metricsRepo+"/check-runs/"+job.checkId+"/annotations?per_page=100");
+  if(!Array.isArray(data)||data.length>=100)throw Error("annotation limit");
+  const items=data.filter(x=>x?.title==="G_METRICS_V1");
+  if(items.length!==1||items[0].path!=="scripts/experience-benchmark.mjs"||typeof items[0].message!=="string"||items[0].message.length>512)throw Error("missing or duplicate metric evidence");
+  const row=JSON.parse(items[0].message);
+  const keys=["schema","sha","pass","model","director","developer","inspector"];
+  if(!row||Array.isArray(row)||Object.keys(row).length!==keys.length||!keys.every(k=>Object.hasOwn(row,k))||row.schema!==1||row.sha!==sha||row.pass!==job.pass||row.model!=="qwen2.5-coder:1.5b"||!["director","developer","inspector"].every(k=>Number.isSafeInteger(row[k])&&row[k]>=0&&row[k]<=(k==="developer"?4:3)))throw Error("invalid metric evidence");
+  return row;
+ }));
+ // Recheck head before accepting scores collected across multiple requests.
+ const current=await api(metricsRepo+"/pulls/1");
+ if(current.head?.sha!==sha||current.state!=="open"||current.head?.repo?.full_name!==metricsFullRepo)throw Error("candidate changed");
+ const date=String(benchmark.updated_at||"").slice(0,10);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error("invalid run date");
+ const roles=Object.fromEntries(["director","developer","inspector"].map(k=>[k,{solved:rows.reduce((n,x)=>n+x[k],0),total:k==="developer"?16:12}]));
+ return {...fallback,candidateSha:sha,date,benchmarkRun:benchmark.id,policyRun:policy.id,roles,moduleCandidateSha:fallback.candidateSha,moduleDate:fallback.date,modulePolicyRun:fallback.policyRun};
+}
+async function refreshMetrics(){if(metricBusy)return;metricBusy=true;lastMetricCheck=Date.now();metricStatus.textContent="Проверка среза…";const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
+ try{const response=await fetch(new URL("metrics.json",base),{cache:"no-store",credentials:"omit",redirect:"error",signal:c.signal});if(!response.ok)throw Error("snapshot");const fallback=await response.json();if(!validSnapshot(fallback))throw Error("schema");
+  if(!metricSnapshot){metricSnapshot=fallback;renderMetrics(fallback)}
+  const pr=await api(metricsRepo+"/pulls/1");
+  const live=await readAutomaticRoles(pr,fallback);
+  if(live){metricSnapshot=live;renderMetrics(live);metricStatus.textContent="CI "+live.date+" · авто";return}
+  // Preserve the last confirmed live values rather than downgrade to bundled historical scores.
+  if(metricSnapshot.moduleCandidateSha){metricStatus.textContent="Исторический срез "+metricSnapshot.date;return}
+  const [benchmark,policy]=await Promise.all([api(metricsRepo+"/actions/runs/"+fallback.benchmarkRun),api(metricsRepo+"/actions/runs/"+fallback.policyRun)]);
+  const same=[benchmark,policy].every((x,i)=>x.id===[fallback.benchmarkRun,fallback.policyRun][i]&&x.head_sha===fallback.candidateSha&&x.status==="completed"&&x.conclusion==="success");
+  metricStatus.textContent=same&&pr.head?.sha===fallback.candidateSha?"Срез "+fallback.date+" · актуален":"Исторический срез "+fallback.date;
  }catch(e){metricStatus.textContent=metricSnapshot?"Срез · актуальность не проверена":"Показатели недоступны"}finally{clearTimeout(timer);metricBusy=false}
 }
+function wakeMetrics(){
+ if(metricTimer!==null)clearInterval(metricTimer);metricTimer=null;
+ if(document.hidden)return;
+ if(navigator.onLine&&Date.now()-lastMetricCheck>=900000)void refreshMetrics();
+ metricTimer=setInterval(()=>{if(!document.hidden&&navigator.onLine&&Date.now()-lastMetricCheck>=900000)void refreshMetrics()},900000);
+}
+document.addEventListener("visibilitychange",wakeMetrics);
 let refreshing=false;
 async function refreshAll(manual=false){
  if(refreshing)return;refreshing=true;button.disabled=true;
@@ -100,5 +157,5 @@ async function refreshAll(manual=false){
  finally{refreshing=false;button.disabled=false}
 }
 button.addEventListener("click",()=>void refreshAll(true));
-void refreshAll();wakeUpdate();
+void refreshAll();wakeUpdate();wakeMetrics();
 </script></body></html>
