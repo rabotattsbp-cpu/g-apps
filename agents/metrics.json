@@ -1,0 +1,86 @@
+{
+  "candidateSha": "ff7894aa8a2054412196d9201bc2abf5306a47a3",
+  "date": "2026-12-10",
+  "benchmarkRun": 48469643332,
+  "policyRun": 48469643410,
+  "roles": {
+    "director": {
+      "solved": 12,
+      "total": 12
+    },
+    "developer": {
+      "solved": 12,
+      "total": 16
+    },
+    "inspector": {
+      "solved": 12,
+      "total": 12
+    }
+  },
+  "modules": {
+    "orchestrator": [
+      {
+        "label": "Переходы состояний и передача задач",
+        "confirmed": true
+      },
+      {
+        "label": "Проверка области изменений и SHA",
+        "confirmed": true
+      },
+      {
+        "label": "Ограничение попыток и остановка локальных запросов",
+        "confirmed": true
+      },
+      {
+        "label": "Постоянная очередь задач",
+        "confirmed": false
+      },
+      {
+        "label": "Параллельное исполнение независимых задач",
+        "confirmed": false
+      },
+      {
+        "label": "Сквозное восстановление после сбоя",
+        "confirmed": false
+      },
+      {
+        "label": "Реальная работа в изолированных репозиториях",
+        "confirmed": false
+      }
+    ],
+    "journal": [
+      {
+        "label": "Постоянное файловое хранение",
+        "confirmed": true
+      },
+      {
+        "label": "HMAC-проверка записей",
+        "confirmed": true
+      },
+      {
+        "label": "Восстановление в новом процессе ОС",
+        "confirmed": true
+      },
+      {
+        "label": "Извлечение проверенного опыта",
+        "confirmed": true
+      },
+      {
+        "label": "Шифрование данных",
+        "confirmed": false
+      },
+      {
+        "label": "Резервное копирование и восстановление",
+        "confirmed": false
+      },
+      {
+        "label": "Внешняя защита от отката истории",
+        "confirmed": false
+      },
+      {
+        "label": "Проверка долговременной эксплуатации и конкуренции",
+        "confirmed": false
+      }
+    ]
+  }
+}
