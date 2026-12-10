@@ -93,6 +93,12 @@ async function refreshMetrics(){if(metricBusy)return;metricBusy=true;metricStatu
   metricStatus.textContent=same&&pr.head?.sha===v.candidateSha?"Срез "+v.date+" · актуален":"Исторический срез "+v.date;
  }catch(e){metricStatus.textContent=metricSnapshot?"Срез · актуальность не проверена":"Показатели недоступны"}finally{clearTimeout(timer);metricBusy=false}
 }
-button.addEventListener("click",()=>{void checkUpdate(true);void refresh();void refreshMetrics()});
-refresh();refreshMetrics();wakeUpdate();
+let refreshing=false;
+async function refreshAll(manual=false){
+ if(refreshing)return;refreshing=true;button.disabled=true;
+ try{await Promise.all([refresh(),refreshMetrics(),...(manual?[checkUpdate(true)]:[])])}
+ finally{refreshing=false;button.disabled=false}
+}
+button.addEventListener("click",()=>void refreshAll(true));
+void refreshAll();wakeUpdate();
 </script></body></html>
