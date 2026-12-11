@@ -4,6 +4,7 @@ on:
     paths:
       - 'agents/**'
       - '.github/qa/agents-browser.mjs'
+      - '.github/qa/agents-live-metrics.mjs'
       - '.github/workflows/agents-browser.yml'
 permissions:
   contents: read
@@ -19,3 +20,5 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: node --check .github/qa/agents-browser.mjs
       - run: node .github/qa/agents-browser.mjs
+      - run: node --check .github/qa/agents-live-metrics.mjs
+      - run: node .github/qa/agents-live-metrics.mjs
